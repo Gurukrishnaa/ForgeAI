@@ -9,8 +9,10 @@ from src.agent_generator import generate_agent_definition
 from src.agent_runtime import AgentRuntime
 from src.config import load_config
 from src.document_processor import process_streamlit_uploads
+from src.eval_generator import generate_evaluation_set
 from src.groundability import assess_groundability
 from src.intake import build_requirements_document, generate_intake_questions
+from src.judge import evaluate_agent
 from src.llm import make_gemini_generator
 from src.retrieval import DocumentRetriever
 
@@ -271,7 +273,70 @@ def _render_agent_and_chat_stage() -> None:
         )
 
     st.divider()
-    st.header("5. Chat with Generated Agent")
+    st.header("5. Evaluation Suite & Judge")
+
+    if st.button("Generate Evaluation Set (20+ Cases)"):
+        try:
+            with st.spinner("Generating grounded evaluation cases..."):
+                generator = make_gemini_generator()
+                cases, eval_prompt = generate_evaluation_set(
+                    req, ingestion, min_cases=20, generator=generator
+                )
+            st.session_state["eval_cases"] = cases
+            st.session_state["eval_prompt"] = eval_prompt
+            st.session_state.pop("eval_scorecard", None)
+        except Exception as exc:
+            st.error(f"Evaluation generation failed: {exc}")
+
+    eval_cases = st.session_state.get("eval_cases")
+    if eval_cases is not None:
+        cat_counts: dict[str, int] = {}
+        for c in eval_cases:
+            cat_counts[c.category] = cat_counts.get(c.category, 0) + 1
+        st.caption(
+            f"Generated {len(eval_cases)} cases: "
+            + ", ".join(f"{k}={v}" for k, v in sorted(cat_counts.items()))
+        )
+
+        if st.button("Run Evaluation", type="primary"):
+            try:
+                generator = make_gemini_generator()
+                runtime = AgentRuntime(
+                    definition=defn,
+                    retriever=retriever,
+                    ingestion=ingestion,
+                    generator=generator,
+                )
+                with st.spinner("Running agent against evaluation set and scoring..."):
+                    scorecard = evaluate_agent(runtime, eval_cases, judge_generator=generator)
+                st.session_state["eval_scorecard"] = scorecard
+            except Exception as exc:
+                st.error(f"Evaluation run failed: {exc}")
+
+    scorecard = st.session_state.get("eval_scorecard")
+    if scorecard is not None:
+        m1, m2, m3 = st.columns(3)
+        m1.metric("Total Cases", scorecard.total_cases)
+        m2.metric("Passed", scorecard.passed_cases)
+        m3.metric("Pass Rate", f"{scorecard.pass_rate}%")
+
+        res_rows = [
+            {
+                "Case ID": r.case_id,
+                "Category": r.category,
+                "Passed": r.passed,
+                "Grounded": r.grounded,
+                "Facts OK": r.facts_correct,
+                "Refusal OK": r.refusal_correct,
+                "Failure": r.failure_category or "-",
+                "Explanation": r.judge_explanation,
+            }
+            for r in scorecard.results
+        ]
+        st.dataframe(pd.DataFrame(res_rows), use_container_width=True, hide_index=True)
+
+    st.divider()
+    st.header("6. Chat with Generated Agent")
     history = st.session_state.setdefault("chat_history", [])
     for msg in history:
         with st.chat_message(msg["role"]):

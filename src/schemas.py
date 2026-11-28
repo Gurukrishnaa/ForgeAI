@@ -151,3 +151,57 @@ class AgentResponse:
     retrieved_sources: list[str] = field(default_factory=list)
     tool_calls: list[dict[str, Any]] = field(default_factory=list)
 
+
+@dataclass
+class EvalCase:
+    """A single auto-generated evaluation test case."""
+
+    case_id: str
+    category: str  # "answerable" | "refusal" | "edge_case"
+    question: str
+    expected_facts: list[str] = field(default_factory=list)
+    expected_sources: list[str] = field(default_factory=list)
+    should_refuse: bool = False
+    reason: str = ""
+    notes: str = ""
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+
+@dataclass
+class EvalResult:
+    """Per-case evaluation outcome produced by the judge."""
+
+    case_id: str
+    category: str
+    question: str
+    agent_answer: str
+    retrieved_sources: list[str] = field(default_factory=list)
+    citations: list[str] = field(default_factory=list)
+    grounded: bool = False
+    facts_correct: bool = False
+    refusal_correct: bool = False
+    passed: bool = False
+    failure_category: str | None = None
+    judge_explanation: str = ""
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+
+@dataclass
+class EvalScorecard:
+    """Aggregate evaluation metrics across all cases."""
+
+    total_cases: int
+    passed_cases: int
+    pass_rate: float
+    by_category: dict[str, dict[str, int]] = field(default_factory=dict)
+    failure_counts: dict[str, int] = field(default_factory=dict)
+    results: list[EvalResult] = field(default_factory=list)
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+
