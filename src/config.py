@@ -38,5 +38,5 @@ def load_config() -> AppConfig:
     """Load application configuration without exposing secret values."""
     return AppConfig(
         gemini_api_key=_get_secret("GEMINI_API_KEY"),
-        gemini_model=_get_secret("GEMINI_MODEL", "gemini-2.5-flash") or "gemini-2.5-flash",
+        gemini_model=_get_secret("GEMINI_MODEL", "gemini-3.8-flash") or "gemini-3.8-flash",
     )
