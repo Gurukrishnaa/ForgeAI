@@ -50,3 +50,4 @@ Milestone 2 · Document ingestion
 [x] 23. Test the processor using multiple PDFs and a CSV.
 
 [x] 24. Test empty, unreadable, and unsupported files.
+
