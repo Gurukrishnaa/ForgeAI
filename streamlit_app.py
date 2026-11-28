@@ -14,6 +14,8 @@ from src.groundability import assess_groundability
 from src.intake import build_requirements_document, generate_intake_questions
 from src.judge import evaluate_agent
 from src.llm import make_gemini_generator
+from src.optimizer import MAX_OPTIMIZER_ITERATIONS, run_optimization_iteration
+from src.report import build_artifacts_zip, generate_honest_report
 from src.retrieval import DocumentRetriever
 
 st.set_page_config(
@@ -309,7 +311,9 @@ def _render_agent_and_chat_stage() -> None:
                 )
                 with st.spinner("Running agent against evaluation set and scoring..."):
                     scorecard = evaluate_agent(runtime, eval_cases, judge_generator=generator)
+                st.session_state["initial_scorecard"] = scorecard
                 st.session_state["eval_scorecard"] = scorecard
+                st.session_state["iteration_logs"] = []
             except Exception as exc:
                 st.error(f"Evaluation run failed: {exc}")
 
@@ -335,8 +339,88 @@ def _render_agent_and_chat_stage() -> None:
         ]
         st.dataframe(pd.DataFrame(res_rows), use_container_width=True, hide_index=True)
 
+        st.divider()
+        st.header(f"6. Targeted Optimization (Max {MAX_OPTIMIZER_ITERATIONS} Iterations)")
+        logs = st.session_state.setdefault("iteration_logs", [])
+        can_iterate = len(logs) < MAX_OPTIMIZER_ITERATIONS and scorecard.passed_cases < scorecard.total_cases
+
+        if st.button("Run Next Optimization Iteration", disabled=not can_iterate):
+            try:
+                generator = make_gemini_generator()
+                next_iter = len(logs) + 1
+                with st.spinner(f"Running optimization iteration {next_iter}/{MAX_OPTIMIZER_ITERATIONS}..."):
+                    new_defn, new_scorecard, log = run_optimization_iteration(
+                        definition=defn,
+                        current_scorecard=scorecard,
+                        cases=eval_cases,
+                        retriever=retriever,
+                        ingestion=ingestion,
+                        iteration=next_iter,
+                        optimizer_generator=generator,
+                        runtime_generator=generator,
+                        judge_generator=generator,
+                    )
+                logs.append(log)
+                st.session_state["agent_definition"] = new_defn
+                st.session_state["eval_scorecard"] = new_scorecard
+                defn = new_defn
+                scorecard = new_scorecard
+                st.rerun()
+            except Exception as exc:
+                st.error(f"Optimization iteration failed: {exc}")
+
+        if logs:
+            log_rows = [
+                {
+                    "Iteration": l.iteration,
+                    "Score Before": f"{l.score_before}%",
+                    "Score After": f"{l.score_after}%",
+                    "Targeted Change": l.targeted_change,
+                    "Regressions": ", ".join(l.regressions) or "None",
+                    "Decision": l.decision,
+                }
+                for l in logs
+            ]
+            st.dataframe(pd.DataFrame(log_rows), use_container_width=True, hide_index=True)
+
+        st.divider()
+        st.header("7. Honest Final Report & Artifacts")
+        initial_sc = st.session_state.get("initial_scorecard", scorecard)
+        report_md = generate_honest_report(
+            requirements=req,
+            ingestion=ingestion,
+            initial_scorecard=initial_sc,
+            final_definition=defn,
+            final_scorecard=scorecard,
+            iteration_logs=logs,
+        )
+        with st.expander("View Honest Report", expanded=False):
+            st.markdown(report_md)
+
+        zip_bytes = build_artifacts_zip(
+            requirements=req,
+            final_definition=defn,
+            eval_cases=eval_cases,
+            final_scorecard=scorecard,
+            iteration_logs=logs,
+            report_md=report_md,
+        )
+        d1, d2 = st.columns(2)
+        d1.download_button(
+            "Download report.md",
+            data=report_md,
+            file_name="report.md",
+            mime="text/markdown",
+        )
+        d2.download_button(
+            "Download All Artifacts (ZIP)",
+            data=zip_bytes,
+            file_name="forgeai_artifacts.zip",
+            mime="application/zip",
+        )
+
     st.divider()
-    st.header("6. Chat with Generated Agent")
+    st.header("8. Chat with Generated Agent")
     history = st.session_state.setdefault("chat_history", [])
     for msg in history:
         with st.chat_message(msg["role"]):

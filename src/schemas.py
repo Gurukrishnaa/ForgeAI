@@ -170,6 +170,26 @@ class EvalCase:
 
 
 @dataclass
+class IterationLog:
+    """Record of one critic-optimizer iteration and its measured impact."""
+
+    iteration: int
+    failing_case_ids: list[str] = field(default_factory=list)
+    failure_counts: dict[str, int] = field(default_factory=dict)
+    targeted_change: str = ""
+    reason: str = ""
+    expected_to_improve: list[str] = field(default_factory=list)
+    score_before: float = 0.0
+    score_after: float = 0.0
+    regressions: list[str] = field(default_factory=list)
+    decision: str = "continue"
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+
+
+@dataclass
 class EvalResult:
     """Per-case evaluation outcome produced by the judge."""
 
@@ -191,6 +211,26 @@ class EvalResult:
 
 
 @dataclass
+class IterationLog:
+    """Record of one critic-optimizer iteration and its measured impact."""
+
+    iteration: int
+    failing_case_ids: list[str] = field(default_factory=list)
+    failure_counts: dict[str, int] = field(default_factory=dict)
+    targeted_change: str = ""
+    reason: str = ""
+    expected_to_improve: list[str] = field(default_factory=list)
+    score_before: float = 0.0
+    score_after: float = 0.0
+    regressions: list[str] = field(default_factory=list)
+    decision: str = "continue"
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+
+
+@dataclass
 class EvalScorecard:
     """Aggregate evaluation metrics across all cases."""
 
@@ -203,5 +243,25 @@ class EvalScorecard:
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
+
+
+@dataclass
+class IterationLog:
+    """Record of one critic-optimizer iteration and its measured impact."""
+
+    iteration: int
+    failing_case_ids: list[str] = field(default_factory=list)
+    failure_counts: dict[str, int] = field(default_factory=dict)
+    targeted_change: str = ""
+    reason: str = ""
+    expected_to_improve: list[str] = field(default_factory=list)
+    score_before: float = 0.0
+    score_after: float = 0.0
+    regressions: list[str] = field(default_factory=list)
+    decision: str = "continue"
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
 
 
