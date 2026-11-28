@@ -90,3 +90,64 @@ class RequirementsDocument:
     def to_dict(self) -> dict[str, Any]:
         """Serialize the requirements document to a JSON-compatible dictionary."""
         return asdict(self)
+
+
+@dataclass
+class RetrievalConfig:
+    """Retrieval parameters embedded in a declarative agent definition."""
+
+    chunk_size: int = 800
+    chunk_overlap: int = 150
+    top_k: int = 5
+
+
+@dataclass
+class AgentDefinition:
+    """Declarative, serializable agent definition executed by AgentRuntime."""
+
+    agent_name: str
+    purpose: str
+    system_prompt: str
+    retrieval: RetrievalConfig
+    tool_names: list[str] = field(default_factory=list)
+    output_contract: list[str] = field(default_factory=list)
+    refusal_policy: str = ""
+    source_citation_policy: str = ""
+    version: str = "1.0"
+
+    def to_dict(self) -> dict[str, Any]:
+        """Serialize agent definition to a JSON-compatible dictionary."""
+        return asdict(self)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> "AgentDefinition":
+        """Reconstruct an AgentDefinition from a dictionary."""
+        ret_raw = data.get("retrieval") or {}
+        retrieval = RetrievalConfig(
+            chunk_size=int(ret_raw.get("chunk_size", 800)),
+            chunk_overlap=int(ret_raw.get("chunk_overlap", 150)),
+            top_k=int(ret_raw.get("top_k", 5)),
+        )
+        return cls(
+            agent_name=str(data["agent_name"]),
+            purpose=str(data["purpose"]),
+            system_prompt=str(data["system_prompt"]),
+            retrieval=retrieval,
+            tool_names=[str(t) for t in data.get("tool_names", [])],
+            output_contract=[str(c) for c in data.get("output_contract", [])],
+            refusal_policy=str(data.get("refusal_policy", "")),
+            source_citation_policy=str(data.get("source_citation_policy", "")),
+            version=str(data.get("version", "1.0")),
+        )
+
+
+@dataclass
+class AgentResponse:
+    """Structured response returned by the generic AgentRuntime."""
+
+    answer: str
+    refused: bool
+    citations: list[str] = field(default_factory=list)
+    retrieved_sources: list[str] = field(default_factory=list)
+    tool_calls: list[dict[str, Any]] = field(default_factory=list)
+

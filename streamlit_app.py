@@ -5,6 +5,8 @@ import json
 import pandas as pd
 import streamlit as st
 
+from src.agent_generator import generate_agent_definition
+from src.agent_runtime import AgentRuntime
 from src.config import load_config
 from src.document_processor import process_streamlit_uploads
 from src.groundability import assess_groundability
@@ -61,8 +63,8 @@ def _render_ingestion_stage() -> None:
 
         st.session_state["ingestion_result"] = ingestion
         st.session_state["retriever"] = retriever
-        st.session_state.pop("intake_plan", None)
-        st.session_state.pop("requirements_doc", None)
+        for key in ("intake_plan", "requirements_doc", "agent_definition", "chat_history"):
+            st.session_state.pop(key, None)
 
     ingestion = st.session_state.get("ingestion_result")
     if ingestion is None:
@@ -139,7 +141,8 @@ def _render_intake_and_requirements_stage() -> None:
                 generator = make_gemini_generator()
                 plan = generate_intake_questions(brief, ingestion, generator=generator)
             st.session_state["intake_plan"] = plan
-            st.session_state.pop("requirements_doc", None)
+            for key in ("requirements_doc", "agent_definition", "chat_history"):
+                st.session_state.pop(key, None)
         except Exception as exc:
             st.error(f"Intake generation failed: {exc}")
 
@@ -182,6 +185,8 @@ def _render_intake_and_requirements_stage() -> None:
                     generator=generator,
                 )
             st.session_state["requirements_doc"] = req
+            for key in ("agent_definition", "chat_history"):
+                st.session_state.pop(key, None)
         except Exception as exc:
             st.error(f"Requirements generation failed: {exc}")
 
@@ -225,6 +230,88 @@ def _render_intake_and_requirements_stage() -> None:
         )
 
 
+def _render_agent_and_chat_stage() -> None:
+    req = st.session_state.get("requirements_doc")
+    ingestion = st.session_state.get("ingestion_result")
+    retriever = st.session_state.get("retriever")
+    if req is None or ingestion is None or retriever is None:
+        return
+
+    st.divider()
+    st.header("4. Agent Generation")
+
+    if st.button("Generate Agent Definition", type="primary"):
+        try:
+            with st.spinner("Generating declarative agent definition..."):
+                generator = make_gemini_generator()
+                defn = generate_agent_definition(req, ingestion, generator=generator)
+            st.session_state["agent_definition"] = defn
+            st.session_state["chat_history"] = []
+        except Exception as exc:
+            st.error(f"Agent generation failed: {exc}")
+
+    defn = st.session_state.get("agent_definition")
+    if defn is None:
+        return
+
+    c1, c2, c3 = st.columns(3)
+    c1.markdown(f"**Agent Name:** {defn.agent_name}")
+    c2.markdown(f"**Tools:** `{', '.join(defn.tool_names) or 'None'}`")
+    c3.markdown(f"**Top-K:** `{defn.retrieval.top_k}`")
+    st.markdown(f"**Purpose:** {defn.purpose}")
+
+    with st.expander("View Agent Definition JSON", expanded=False):
+        defn_json = json.dumps(defn.to_dict(), indent=2)
+        st.code(defn_json, language="json")
+        st.download_button(
+            "Download agent_definition.json",
+            data=defn_json,
+            file_name="agent_definition.json",
+            mime="application/json",
+        )
+
+    st.divider()
+    st.header("5. Chat with Generated Agent")
+    history = st.session_state.setdefault("chat_history", [])
+    for msg in history:
+        with st.chat_message(msg["role"]):
+            st.write(msg["content"])
+            if msg.get("citations"):
+                st.caption("Sources: " + ", ".join(msg["citations"]))
+
+    user_prompt = st.chat_input("Ask the generated agent a question...")
+    if user_prompt:
+        history.append({"role": "user", "content": user_prompt})
+        with st.chat_message("user"):
+            st.write(user_prompt)
+
+        with st.chat_message("assistant"):
+            try:
+                runtime = AgentRuntime(
+                    definition=defn,
+                    retriever=retriever,
+                    ingestion=ingestion,
+                    generator=make_gemini_generator(),
+                )
+                with st.spinner("Thinking..."):
+                    resp = runtime.ask(user_prompt, history=history[:-1])
+                st.write(resp.answer)
+                if resp.citations:
+                    st.caption("Sources: " + ", ".join(resp.citations))
+                if resp.tool_calls:
+                    with st.expander("Tool Calls", expanded=False):
+                        st.json(resp.tool_calls)
+                history.append(
+                    {
+                        "role": "assistant",
+                        "content": resp.answer,
+                        "citations": resp.citations,
+                    }
+                )
+            except Exception as exc:
+                st.error(f"Agent runtime error: {exc}")
+
+
 def main() -> None:
     """Render the ForgeAI application."""
     _render_sidebar()
@@ -238,6 +325,7 @@ def main() -> None:
     st.divider()
     _render_ingestion_stage()
     _render_intake_and_requirements_stage()
+    _render_agent_and_chat_stage()
 
 
 if __name__ == "__main__":
