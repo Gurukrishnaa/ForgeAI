@@ -92,7 +92,7 @@ def _render_ingestion_stage() -> None:
         with st.expander("Preview Extracted Chunks", expanded=False):
             for chunk in ingestion.chunks[:5]:
                 st.markdown(f"**{chunk.citation_label()}** (`{chunk.chunk_id}`)")
-                st.text(chunk.text[:400])
+                st.write(chunk.text)
 
         st.subheader("Traceable Retrieval Check")
         query = st.text_input(

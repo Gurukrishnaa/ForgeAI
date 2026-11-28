@@ -95,6 +95,9 @@ class TestDocumentProcessor(unittest.TestCase):
         chunks = chunk_text(text, chunk_size=120, chunk_overlap=20)
         self.assertGreater(len(chunks), 2)
         self.assertTrue(all(len(c) <= 120 for c in chunks))
+        for chunk in chunks:
+            for token in chunk.split():
+                self.assertTrue(token.startswith("word"), f"Mid-word split detected: {token!r}")
 
     def test_retriever_returns_traceable_source_hits(self) -> None:
         pdf = _make_pdf_bytes(

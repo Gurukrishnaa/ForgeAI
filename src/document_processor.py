@@ -42,7 +42,13 @@ def chunk_text(text: str, chunk_size: int = 800, chunk_overlap: int = 150) -> li
 
         if end >= len(cleaned):
             break
-        start = max(start + 1, end - step_back)
+
+        next_start = max(start + 1, end - step_back)
+        if next_start < len(cleaned) and cleaned[next_start - 1] != " ":
+            space_after = cleaned.find(" ", next_start)
+            if space_after != -1 and space_after < end:
+                next_start = space_after + 1
+        start = next_start
 
     return chunks
 
