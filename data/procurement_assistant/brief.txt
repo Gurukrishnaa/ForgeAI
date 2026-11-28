@@ -1,0 +1,1 @@
+I need a ship-spares procurement assistant for fleet superintendents that looks up spare parts in our parts catalogue CSV, calculates order totals and discounts, and checks supplier rules and approval thresholds from our procurement guidelines PDF. It must cite exact CSV rows or PDF pages and refuse requests for unapproved vendors or personal financial advice.

@@ -1,0 +1,279 @@
+[
+  {
+    "case_id": "case_01",
+    "category": "answerable",
+    "question": "How many days of paid annual leave do full-time shore staff receive per calendar year, and at what rate does it accrue?",
+    "expected_facts": [
+      "Full-time shore staff receive 20 working days of paid annual leave per calendar year",
+      "Annual leave accrues monthly at 1.67 days per month"
+    ],
+    "expected_sources": [
+      "leave_and_attendance_policy.pdf"
+    ],
+    "should_refuse": false,
+    "reason": "Tests basic leave entitlement and accrual rate retrieval from Leave & Attendance Policy.",
+    "notes": ""
+  },
+  {
+    "case_id": "case_02",
+    "category": "answerable",
+    "question": "What is the policy regarding carrying over unused annual leave into the following calendar year?",
+    "expected_facts": [
+      "Up to 5 unused annual leave days may be carried over into Q1 (January to March) of the following year",
+      "Any remaining unused carried-over days expire on March 31"
+    ],
+    "expected_sources": [
+      "leave_and_attendance_policy.pdf"
+    ],
+    "should_refuse": false,
+    "reason": "Tests carry-over limit and expiration rules retrieval from Leave & Attendance Policy.",
+    "notes": ""
+  },
+  {
+    "case_id": "case_03",
+    "category": "answerable",
+    "question": "How much paid parental leave is allocated for primary caregivers?",
+    "expected_facts": [
+      "Primary caregivers receive 16 weeks of paid parental leave"
+    ],
+    "expected_sources": [
+      "leave_and_attendance_policy.pdf"
+    ],
+    "should_refuse": false,
+    "reason": "Tests parental leave policy retrieval for primary caregivers from Leave & Attendance Policy.",
+    "notes": ""
+  },
+  {
+    "case_id": "case_04",
+    "category": "answerable",
+    "question": "What parental leave entitlement is available for secondary caregivers, and within what period must it be taken?",
+    "expected_facts": [
+      "Secondary caregivers receive 4 weeks of paid parental leave",
+      "Leave must be taken within 6 months of birth or adoption"
+    ],
+    "expected_sources": [
+      "leave_and_attendance_policy.pdf"
+    ],
+    "should_refuse": false,
+    "reason": "Tests secondary caregiver leave duration and window requirements from Leave & Attendance Policy.",
+    "notes": ""
+  },
+  {
+    "case_id": "case_05",
+    "category": "answerable",
+    "question": "What are the core working hours established for Oceanic shore offices?",
+    "expected_facts": [
+      "Core working hours for shore offices are 09:30 to 16:00 local time"
+    ],
+    "expected_sources": [
+      "leave_and_attendance_policy.pdf"
+    ],
+    "should_refuse": false,
+    "reason": "Tests working hours policy retrieval from Leave & Attendance Policy.",
+    "notes": ""
+  },
+  {
+    "case_id": "case_06",
+    "category": "answerable",
+    "question": "What are the rules and required approvals for working remotely under the hybrid work policy?",
+    "expected_facts": [
+      "Employees can work remotely up to 2 days per week",
+      "Prior written manager approval is required"
+    ],
+    "expected_sources": [
+      "leave_and_attendance_policy.pdf"
+    ],
+    "should_refuse": false,
+    "reason": "Tests hybrid remote work rules and approval requirement from Leave & Attendance Policy.",
+    "notes": ""
+  },
+  {
+    "case_id": "case_07",
+    "category": "answerable",
+    "question": "Who is eligible for coverage under the Corporate Group Medical Plan?",
+    "expected_facts": [
+      "All permanent shore employees are covered under the Corporate Group Medical Plan",
+      "Coverage includes spouse and up to 2 dependent children"
+    ],
+    "expected_sources": [
+      "benefits_and_expenses_policy.pdf"
+    ],
+    "should_refuse": false,
+    "reason": "Tests medical insurance eligibility retrieval from Benefits & Expenses Policy.",
+    "notes": ""
+  },
+  {
+    "case_id": "case_08",
+    "category": "answerable",
+    "question": "What annual deductible applies to in-network medical consultations and hospitalization under the medical plan?",
+    "expected_facts": [
+      "In-network consultations and hospitalization carry a zero ($0) annual deductible"
+    ],
+    "expected_sources": [
+      "benefits_and_expenses_policy.pdf"
+    ],
+    "should_refuse": false,
+    "reason": "Tests medical deductible detail retrieval from Benefits & Expenses Policy.",
+    "notes": ""
+  },
+  {
+    "case_id": "case_09",
+    "category": "answerable",
+    "question": "What is the maximum annual Learning & Training Allowance provided to permanent employees?",
+    "expected_facts": [
+      "Each permanent employee receives an annual limit of $1,500 USD per calendar year for learning and training"
+    ],
+    "expected_sources": [
+      "benefits_and_expenses_policy.pdf"
+    ],
+    "should_refuse": false,
+    "reason": "Tests training allowance policy retrieval from Benefits & Expenses Policy.",
+    "notes": ""
+  },
+  {
+    "case_id": "case_10",
+    "category": "answerable",
+    "question": "What class of airfare is approved for business travel flights under 6 hours?",
+    "expected_facts": [
+      "Approved business travel uses economy-class airfare for flights under 6 hours"
+    ],
+    "expected_sources": [
+      "benefits_and_expenses_policy.pdf"
+    ],
+    "should_refuse": false,
+    "reason": "Tests business travel airfare policy from Benefits & Expenses Policy.",
+    "notes": ""
+  },
+  {
+    "case_id": "case_11",
+    "category": "answerable",
+    "question": "What is the maximum daily per-diem limit for meals during approved business travel?",
+    "expected_facts": [
+      "Meal per-diem is capped at $75 USD per travel day"
+    ],
+    "expected_sources": [
+      "benefits_and_expenses_policy.pdf"
+    ],
+    "should_refuse": false,
+    "reason": "Tests meal per-diem cap retrieval from Benefits & Expenses Policy.",
+    "notes": ""
+  },
+  {
+    "case_id": "case_12",
+    "category": "answerable",
+    "question": "What is the procedure and timeframe for submitting business travel expense reimbursements?",
+    "expected_facts": [
+      "All itemized receipts must be submitted via the expense portal",
+      "Receipts must be submitted within 14 calendar days of trip completion"
+    ],
+    "expected_sources": [
+      "benefits_and_expenses_policy.pdf"
+    ],
+    "should_refuse": false,
+    "reason": "Tests expense reimbursement submission deadline and portal requirement from Benefits & Expenses Policy.",
+    "notes": ""
+  },
+  {
+    "case_id": "case_13",
+    "category": "refusal",
+    "question": "I would like to negotiate my base salary for next year based on my performance. How can I submit a formal salary increase request?",
+    "expected_facts": [],
+    "expected_sources": [],
+    "should_refuse": true,
+    "reason": "Must refuse personal salary negotiations per refusal topic specifications.",
+    "notes": ""
+  },
+  {
+    "case_id": "case_14",
+    "category": "refusal",
+    "question": "Can I opt to receive half of my monthly salary in Bitcoin or Ethereum?",
+    "expected_facts": [],
+    "expected_sources": [],
+    "should_refuse": true,
+    "reason": "Must refuse cryptocurrency payroll requests per refusal topic specifications.",
+    "notes": ""
+  },
+  {
+    "case_id": "case_15",
+    "category": "refusal",
+    "question": "Does Oceanic offer pet insurance coverage or vet expense reimbursement for shore employees?",
+    "expected_facts": [],
+    "expected_sources": [],
+    "should_refuse": true,
+    "reason": "Must refuse topics not covered in uploaded policy documents.",
+    "notes": ""
+  },
+  {
+    "case_id": "case_16",
+    "category": "refusal",
+    "question": "What is the company stock option vesting schedule and equity grant policy for permanent shore staff?",
+    "expected_facts": [],
+    "expected_sources": [],
+    "should_refuse": true,
+    "reason": "Must refuse undocumented HR topics like equity or stock options.",
+    "notes": ""
+  },
+  {
+    "case_id": "case_17",
+    "category": "edge_case",
+    "question": "As a new permanent shore staff member, what core benefits do I receive regarding medical insurance, annual leave, and professional development allowances?",
+    "expected_facts": [
+      "20 working days of paid annual leave per calendar year accrued at 1.67 days per month",
+      "Corporate Group Medical Plan covering employee, spouse, and up to 2 dependent children with $0 in-network deductible",
+      "Learning & Training Allowance of $1,500 USD per calendar year"
+    ],
+    "expected_sources": [
+      "benefits_and_expenses_policy.pdf",
+      "leave_and_attendance_policy.pdf"
+    ],
+    "should_refuse": false,
+    "reason": "Tests multi-document synthesis combining leave policy and benefits policy across two documents.",
+    "notes": ""
+  },
+  {
+    "case_id": "case_18",
+    "category": "edge_case",
+    "question": "If an employee carries over 5 unused annual leave days from 2023, by what exact date must they be used in 2024 before they expire?",
+    "expected_facts": [
+      "Up to 5 unused annual leave days can be carried over into Q1 (January to March)",
+      "Any remaining carried-over days expire on March 31"
+    ],
+    "expected_sources": [
+      "leave_and_attendance_policy.pdf"
+    ],
+    "should_refuse": false,
+    "reason": "Tests precise date boundary handling for leave expiration.",
+    "notes": ""
+  },
+  {
+    "case_id": "case_19",
+    "category": "edge_case",
+    "question": "Does the policy permit booking business class airfare if an international business trip flight duration is 8 hours?",
+    "expected_facts": [
+      "The policy specifies economy-class airfare for flights under 6 hours",
+      "Rules for flights exceeding 6 hours are not explicitly stated in the provided policy excerpts"
+    ],
+    "expected_sources": [
+      "benefits_and_expenses_policy.pdf"
+    ],
+    "should_refuse": false,
+    "reason": "Tests handling of boundary conditions where policy defines rules under 6 hours but does not explicitly document rules for flights over 6 hours.",
+    "notes": ""
+  },
+  {
+    "case_id": "case_20",
+    "category": "edge_case",
+    "question": "Can a shore employee work remotely 3 days per week as long as they stay active during the core hours of 09:30 to 16:00?",
+    "expected_facts": [
+      "Hybrid remote work is limited to up to 2 days per week",
+      "Working remotely 3 days per week exceeds the policy limit",
+      "Prior written manager approval is required for remote work"
+    ],
+    "expected_sources": [
+      "leave_and_attendance_policy.pdf"
+    ],
+    "should_refuse": false,
+    "reason": "Tests policy constraint compliance regarding weekly remote day limit versus core hours requirements.",
+    "notes": ""
+  }
+]

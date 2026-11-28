@@ -1,0 +1,7 @@
+{
+  "questions": [
+    "When a topic is out-of-scope or missing from the documents, should the agent direct the user to a specific HR contact (e.g., email address or helpdesk portal)?",
+    "What tone should the agent use when interacting with employees (e.g., strictly formal and policy-driven vs. warm and approachable)?"
+  ],
+  "rationale": "Clarifying the handoff destination for uncovered topics and the preferred persona ensures the agent provides useful escalation paths while maintaining the correct communication style."
+}

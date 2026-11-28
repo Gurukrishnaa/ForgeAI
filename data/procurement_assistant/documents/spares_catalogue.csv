@@ -1,0 +1,13 @@
+part_id,part_name,vessel_class,supplier_code,unit_price_usd,lead_time_days,min_order_qty,in_stock
+SP-101,Main Engine Fuel Injector Valve,Container-8000,SUP-NORDIC,420.00,14,2,18
+SP-102,Turbocharger Seal Kit,Container-8000,SUP-NORDIC,185.00,10,1,25
+SP-103,Cooling Water Pump Gasket,Bulk-5000,SUP-PACIFIC,35.00,7,5,60
+SP-104,Auxiliary Generator AVR Module,Container-8000,SUP-DELTA,1250.00,3,1,4
+SP-105,Bilge Oily Water Separator Filter,Bulk-5000,SUP-PACIFIC,95.00,12,4,30
+SP-106,Hydraulic Steering Ram Seal,Tanker-12000,SUP-NORDIC,640.00,18,2,8
+SP-107,Emergency Fire Pump Impeller,Tanker-12000,SUP-DELTA,890.00,4,1,6
+SP-108,Cylinder Liner O-Ring Set,Bulk-5000,SUP-PACIFIC,52.00,9,6,45
+SP-109,Radar Magnetron Assembly,Container-8000,SUP-DELTA,3400.00,5,1,2
+SP-110,Exhaust Gas Economizer Tube,Tanker-12000,SUP-NORDIC,1550.00,21,2,10
+SP-111,Fresh Water Generator Plate,Bulk-5000,SUP-PACIFIC,210.00,11,3,15
+SP-112,Lifeboat Davit Limit Switch,Tanker-12000,SUP-NORDIC,310.00,14,2,12

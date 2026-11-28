@@ -2,6 +2,7 @@
 
 import json
 import re
+import time
 from typing import Any, Callable
 
 from google import genai
@@ -56,15 +57,24 @@ def make_gemini_generator(api_key: str | None = None, model: str | None = None) 
             response_mime_type="application/json",
             temperature=0.2,
         )
-        response = client.models.generate_content(
-            model=resolved_model,
-            contents=prompt,
-            config=config,
-        )
-        text = getattr(response, "text", None)
-        if not text:
-            raise RuntimeError("Gemini returned an empty response.")
-        return text
+        for attempt in range(4):
+            try:
+                response = client.models.generate_content(
+                    model=resolved_model,
+                    contents=prompt,
+                    config=config,
+                )
+                text = getattr(response, "text", None)
+                if not text:
+                    raise RuntimeError("Gemini returned an empty response.")
+                return text
+            except Exception as exc:
+                msg = str(exc)
+                if ("429" in msg or "RESOURCE_EXHAUSTED" in msg) and attempt < 3:
+                    time.sleep(15 * (attempt + 1))
+                    continue
+                raise
+        raise RuntimeError("Gemini generation failed after retries.")
 
     return _generate
 

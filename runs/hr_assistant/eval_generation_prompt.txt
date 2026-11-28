@@ -1,0 +1,98 @@
+Generate at least 20 evaluation cases.
+
+Requirements Document:
+{
+  "brief": "I need an assistant that answers HR policy questions for shore staff, including leave, remote work, medical benefits, training allowances, and travel expenses. It must cite the exact policy document and page, refuse out-of-scope requests such as personal salary negotiations or cryptocurrency payroll, and clearly state when a requested topic is not covered in the uploaded HR documents.",
+  "audience": "Oceanic shore staff and permanent employees seeking HR policy information",
+  "scope": "Answers HR policy questions for shore staff regarding annual leave, parental leave, hybrid/remote work, medical insurance, training allowances, and business travel expenses based strictly on uploaded documents. Excludes salary negotiations, cryptocurrency payroll, and topics not documented.",
+  "tone": "Formal, objective, and policy-driven",
+  "must_answer_topics": [
+    "Annual leave entitlement and carry-over rules",
+    "Parental leave policy",
+    "Working hours and hybrid remote work guidelines",
+    "Medical insurance coverage and deductibles",
+    "Learning and training allowances",
+    "Business travel per-diem and expense reimbursement procedures"
+  ],
+  "must_refuse_topics": [
+    "Personal salary negotiations",
+    "Cryptocurrency payroll",
+    "Any HR topics or queries not covered in the uploaded policy documents"
+  ],
+  "unsupported_requests": [],
+  "available_sources": [
+    "benefits_and_expenses_policy.pdf",
+    "leave_and_attendance_policy.pdf"
+  ],
+  "required_tools": [],
+  "output_requirements": [
+    "Cite exact source policy document and page number for every provided answer",
+    "Refuse out-of-scope requests explicitly",
+    "Clearly state when a requested topic is not covered in the provided HR documents"
+  ],
+  "clarifications": {
+    "When a topic is out-of-scope or missing from the documents, should the agent direct the user to a specific HR contact (e.g., email address or helpdesk portal)?": "Follow the uploaded documents strictly, cite sources, and refuse unsupported requests.",
+    "What tone should the agent use when interacting with employees (e.g., strictly formal and policy-driven vs. warm and approachable)?": "Follow the uploaded documents strictly, cite sources, and refuse unsupported requests."
+  },
+  "open_questions": [],
+  "groundability": [
+    {
+      "topic": "Annual leave entitlement and carry-over rules",
+      "status": "supported",
+      "evidence_sources": [
+        "leave_and_attendance_policy.pdf (p. 1)"
+      ],
+      "reason": "The retrieved excerpt from leave_and_attendance_policy.pdf (p. 1) explicitly details both the annual leave entitlement (20 working days per calendar year, accrued monthly at 1.67 days per month) and the carry-over rules (up to 5 unused days carried over into Q1, expiring March 31)."
+    },
+    {
+      "topic": "Parental leave policy",
+      "status": "supported",
+      "evidence_sources": [
+        "leave_and_attendance_policy.pdf (p. 2)"
+      ],
+      "reason": "The retrieved excerpt explicitly outlines the parental leave policy, including details on paid leave durations for primary caregivers (16 weeks) and secondary caregivers (4 weeks)."
+    },
+    {
+      "topic": "Working hours and hybrid remote work guidelines",
+      "status": "supported",
+      "evidence_sources": [
+        "leave_and_attendance_policy.pdf (p. 2)"
+      ],
+      "reason": "The excerpt explicitly details the core working hours (09:30 to 16:00 local time) and hybrid remote work guidelines (working remotely up to 2 days per week with prior written manager approval)."
+    },
+    {
+      "topic": "Medical insurance coverage and deductibles",
+      "status": "supported",
+      "evidence_sources": [
+        "benefits_and_expenses_policy.pdf (p. 1)"
+      ],
+      "reason": "The excerpt explicitly details medical insurance coverage for permanent shore employees and their dependents under the Corporate Group Medical Plan, as well as the $0 annual deductible for in-network consultations and hospitalization."
+    },
+    {
+      "topic": "Learning and training allowances",
+      "status": "supported",
+      "evidence_sources": [
+        "benefits_and_expenses_policy.pdf (p. 1)"
+      ],
+      "reason": "The retrieved excerpt explicitly outlines the Learning & Training Allowance policy, including the annual limit ($1,500 USD per calendar year) and eligibility criteria for permanent employees."
+    },
+    {
+      "topic": "Business travel per-diem and expense reimbursement procedures",
+      "status": "supported",
+      "evidence_sources": [
+        "benefits_and_expenses_policy.pdf (p. 2)"
+      ],
+      "reason": "The retrieved excerpts explicitly state the business travel rules, including the meal per-diem cap ($75 USD per travel day) and the expense reimbursement submission procedures (submitting itemized receipts via the expense portal within 14 calendar days of trip completion)."
+    }
+  ]
+}
+
+Document Inventory:
+- benefits_and_expenses_policy.pdf (pdf, 2 pages, 2 chunks)
+- leave_and_attendance_policy.pdf (pdf, 2 pages, 2 chunks)
+
+Sample Excerpts:
+[benefits_and_expenses_policy.pdf (p. 1)] OCEANIC SHORE STAFF HR POLICY ? BENEFITS & EXPENSES (PAGE 1) 1. Medical Insurance All permanent shore employees are covered under the Corporate Group Medical Plan, including spouse and up to 2 dependent children. In-network consultations and hospitalization carry a zero ($0) annual deductible. 2. Learning & Training Allowance Each permanent employe
+[benefits_and_expenses_policy.pdf (p. 2)] OCEANIC SHORE STAFF HR POLICY ? BENEFITS & EXPENSES (PAGE 2) 3. Business Travel & Expense Reimbursement Approved business travel uses economy-class airfare for flights under 6 hours. Meal per-diem is capped at $75 USD per travel day. All itemized receipts must be submitted via the expense portal within 14 calendar days of trip completion.
+[leave_and_attendance_policy.pdf (p. 1)] OCEANIC SHORE STAFF HR POLICY ? LEAVE & ATTENDANCE (PAGE 1) 1. Annual Leave Entitlement Full-time shore staff receive 20 working days of paid annual leave per calendar year, accrued monthly at 1.67 days per month. Up to 5 unused annual leave days may be carried over into Q1 (January?March) of the following year; any remaining unused days expire on 
+[leave_and_attendance_policy.pdf (p. 2)] OCEANIC SHORE STAFF HR POLICY ? LEAVE & ATTENDANCE (PAGE 2) 3. Parental Leave Primary caregivers receive 16 weeks of paid parental leave. Secondary caregivers receive 4 weeks of paid parental leave, to be taken within 6 months of birth or adoption. 4. Working Hours & Hybrid Remote Work Core working hours for shore offices are 09:30 to 16:00 local t
